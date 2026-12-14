@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17152d">
+    <title>TaskFlow | Smart Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="icon" href="images.png">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="dashboard">
+
+        <header class="topbar">
+            <a href="#" class="brand">
+                <span class="brand-icon">✦</span>
+                <span>TaskFlow</span>
+            </a>
+
+            <div class="topbar-right">
+                <span class="today-label" id="current-date"></span>
+                <button class="theme-toggle" id="theme-toggle" type="button"
+                    aria-label="Switch theme">☀</button>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <p class="section-label">YOUR PERSONAL WORKSPACE</p>
+                <h1>Make today <span>count.</span></h1>
+                <p class="welcome-text">
+                    Organize your plans, manage your time and achieve your goals.
+                </p>
+            </div>
+
+            <div class="welcome-decoration" aria-hidden="true">
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+
+        <section class="overview-grid" aria-label="Task overview">
+
+            <article class="overview-card">
+                <div class="overview-top">
+                    <span class="overview-icon purple">▤</span>
+                    <span class="overview-caption">ALL TASKS</span>
+                </div>
+                <strong id="total-tasks">0</strong>
+                <p>Total created</p>
+            </article>
+
+            <article class="overview-card">
+                <div class="overview-top">
+                    <span class="overview-icon green">✓</span>
+                    <span class="overview-caption">COMPLETED</span>
+                </div>
+                <strong id="completed-tasks">0</strong>
+                <p>Successfully finished</p>
+            </article>
+
+            <article class="overview-card">
+                <div class="overview-top">
+                    <span class="overview-icon orange">◷</span>
+                    <span class="overview-caption">PENDING</span>
+                </div>
+                <strong id="pending-tasks">0</strong>
+                <p>Waiting for you</p>
+            </article>
+
+            <article class="overview-card progress-card">
+                <div class="overview-top">
+                    <span class="overview-icon blue">↗</span>
+                    <span class="overview-caption">PROGRESS</span>
+                </div>
+                <strong id="progress-value">0%</strong>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="workspace">
+
+            <!-- Calendar -->
+
+            <section class="glass-panel calendar-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">SCHEDULE</p>
+                        <h2>Calendar</h2>
+                    </div>
+                    <button class="today-button" id="today-button" type="button">
+                        Today
+                    </button>
+                </div>
+
+                <div class="calendar-navigation">
+                    <button id="previous-month" type="button"
+                        aria-label="Previous month">‹</button>
+
+                    <h3 id="month-title"></h3>
+
+                    <button id="next-month" type="button"
+                        aria-label="Next month">›</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Calendar days are generated with JavaScript -->
+                </div>
+
+                <div class="calendar-legend">
+                    <span><i class="legend-dot"></i> Has tasks</span>
+                    <span><i class="legend-dot selected-dot"></i> Selected</span>
+                </div>
+            </section>
+
+            <!-- Task manager -->
+
+            <section class="glass-panel tasks-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">YOUR PRODUCTIVITY</p>
+                        <h2 id="task-heading">My Tasks</h2>
+                    </div>
+
+                    <span class="task-counter" id="visible-count">0 tasks</span>
+                </div>
+
+                <form id="task-form" class="task-form">
+
+                    <div class="input-group full-width">
+                        <label for="task-name">Task name</label>
+                        <input
+                            type="text"
+                            id="task-name"
+                            placeholder="What needs to be done?"
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="task-date">Due date</label>
+                            <input type="date" id="task-date" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="add-task-button" type="submit">
+                        <span>+</span> Create new task
+                    </button>
+
+                </form>
+
+                <div class="task-toolbar">
+                    <div class="filter-buttons" role="group" aria-label="Filter tasks">
+                        <button class="filter-btn active" data-filter="all" type="button">
+                            All
+                        </button>
+                        <button class="filter-btn" data-filter="active" type="button">
+                            Active
+                        </button>
+                        <button class="filter-btn" data-filter="completed" type="button">
+                            Done
+                        </button>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="task-search"
+                        class="search-box"
+                        placeholder="Search..."
+                        aria-label="Search tasks"
+                    >
+                </div>
+
+                <button class="today-button all-dates-button" id="all-dates-button" type="button" hidden>
+                    ← Show all dates
+                </button>
+
+                <div class="task-list" id="task-list">
+                    <!-- Tasks are generated with JavaScript -->
+                </div>
+
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">✧</div>
+                    <h3>Nothing planned yet</h3>
+                    <p>Add a task and start organizing your day.</p>
+                </div>
+
+                <div class="task-actions">
+                    <button class="today-button" id="notify-button" type="button">Enable reminders</button>
+                    <button class="today-button" id="export-button" type="button">Export backup</button>
+                    <button class="today-button" id="import-button" type="button">Import backup</button>
+                    <input type="file" id="import-file" accept=".json,application/json" hidden>
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="footer">
+            <p>TaskFlow <span>✦</span> Plan better. Do better.</p>
+            <p>Your progress starts with one small step.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
